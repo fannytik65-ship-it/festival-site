@@ -1,23 +1,47 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Y2K Unity Fest</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
   <header>
+    <img src="images\y2k_blanc_en_bas.svg" alt="Logo Y2K Unity Fest">
     <h1>Y2K Unity Fest</h1>
   </header>
 
-  <main>
-    <h2>Programme du jour !</h2>
-    <ul id="programme"></ul>
-  </main>
+<main>
+  <h2>Programme du jour !</h2>
+
+  <input type="search" id="recherche" placeholder="Rechercher un événement..." aria-label="Rechercher un événement">
+
+    <select id="tri" aria-label="Trier">
+      <option value="">Trier par...</option>
+      <option value="nom">Par nom</option>
+      <option value="duree">Par durée</option>
+    </select>
+
+    <div class="filtres">
+      <button data-jour="tout" aria-pressed="true" class="actif">Tout voir</button>
+      <button data-jour="vendredi" aria-pressed="false">Vendredi</button>
+      <button data-jour="samedi" aria-pressed="false">Samedi</button>
+      <button data-jour="dimanche" aria-pressed="false">Dimanche</button>
+    </div>
+
+    <p id="compteur" aria-live="polite"></p>
+    
+  <ul id="programme"></ul>
+</main>
+
+
 
   <script src="js/Evenement.js"></script>
   <script src="data/evenements.js"></script>
   <script src="js/main.js"></script>
 </body>
+
 </html>
